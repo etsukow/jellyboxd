@@ -116,9 +116,7 @@
     }
 
     // Must be the first await of the click: browsers only show the prompt during a user action.
-    var granted = await ns.api.permissionsRequest(
-      method === 'apiKey' ? [pattern] : ns.utils.buildSessionPatterns(seerrUrl)
-    );
+    var granted = await ns.api.permissionsRequest(ns.utils.buildSessionPatterns(seerrUrl));
     if (!granted) {
       setError('Jellyboxd needs access to ' + hostOf(seerrUrl) + ' to work.');
       return;

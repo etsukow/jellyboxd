@@ -110,19 +110,17 @@
     }
   }
 
-  // Access patterns for a Seerr address. An https address also gets its http pattern: Seerr marks
-  // its session cookie Secure only when it knows the page is https, which it does not behind a
-  // reverse proxy unless "Enable Proxy Support" is on. Safari then files the cookie under http://
-  // and hides it from extensions that only hold the https:// pattern.
+  // Access patterns for a server address: both its http:// and https:// forms. A server often
+  // answers on both (http redirecting to https), and Seerr files its session cookie under http://
+  // when it does not know the page is https (behind a reverse proxy without "Enable Proxy
+  // Support"). Holding only the scheme the user typed breaks either the requests or the cookie.
   function buildSessionPatterns(rawUrl) {
     var pattern = buildOriginPattern(rawUrl);
     if (!pattern) {
       return [];
     }
-    if (pattern.indexOf('https://') === 0) {
-      return [pattern, 'http://' + pattern.slice('https://'.length)];
-    }
-    return [pattern];
+    var rest = pattern.replace(/^https?:\/\//, '');
+    return ['https://' + rest, 'http://' + rest];
   }
 
   function buildOriginPattern(rawUrl) {

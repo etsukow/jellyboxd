@@ -109,7 +109,8 @@
         requestHeaders: [{ header: 'cookie', operation: 'set', value: COOKIE_NAME + '=' + value }]
       },
       condition: {
-        urlFilter: '|' + seerrUrl + '/api/',
+        // Any scheme: an http address the server redirects to https must keep its cookie.
+        urlFilter: '||' + new URL(seerrUrl).host + '/api/',
         resourceTypes: ['xmlhttprequest', 'other'],
         // -1: requests that do not come from a tab, i.e. this extension's background.
         tabIds: [-1]
