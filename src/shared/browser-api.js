@@ -87,7 +87,7 @@
   // Small extension window, used for setup; falls back to a tab where popups are unsupported.
   function openWindow(url, width, height) {
     if (ext.windows && typeof ext.windows.create === 'function') {
-      return callApi(ext.windows, 'create', [{ url: url, type: 'popup', width: width, height: height }]).catch(function () {
+      return callApi(ext.windows, 'create', [{ url: url, type: 'popup', state: 'normal', width: width, height: height, focused: true }]).catch(function () {
         return createTab(url);
       });
     }

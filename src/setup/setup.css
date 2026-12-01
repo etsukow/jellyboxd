@@ -3,10 +3,34 @@ body {
   min-height: 100%;
 }
 
-body {
+/* In its own small window the sheet fills it; when a browser shows it bigger (Safari opens
+   extension windows at full size, or as a tab) it becomes a centred card. */
+.sheet {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+}
+
+@media (min-width: 560px) {
+  body.lbx-scope {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 48px 16px;
+    background: var(--page);
+  }
+
+  .sheet {
+    width: 420px;
+    min-height: 600px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--bg);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18);
+  }
 }
 
 .step {
