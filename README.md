@@ -90,7 +90,7 @@ Load the repository root as an unpacked extension in Chrome while working: `mani
 | `src/options/`, `src/popup/`, `src/setup/` | Settings page, toolbar popup and sign-in window. |
 | `platforms/firefox/overrides.json` | Keys replaced in the manifest for Firefox (`background.scripts`, `browser_specific_settings`). |
 | `safari/` | Xcode project wrapping the extension for Safari. |
-| `scripts/` | Build and checks (Python 3, standard library only). |
+| `scripts/` | Build, checks and Chrome Web Store upload (Python 3, standard library only). |
 
 ## Privacy
 
